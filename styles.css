@@ -1,0 +1,176 @@
+/* Variables de Color (Coinciden con Tailwind config implícita) */
+:root {
+    --color-light: #F2F4F3;
+    --color-accent: #B2474C;
+    --color-dark: #2C5F5E;
+    --color-darker: #213938;
+    --color-yellow: #F2C94C;
+}
+
+/* Clases de utilidad para colores personalizados */
+.bg-light { background-color: var(--color-light); }
+.bg-accent { background-color: var(--color-accent); }
+.bg-dark { background-color: var(--color-dark); }
+.bg-darker { background-color: var(--color-darker); }
+.text-dark { color: var(--color-darker); }
+.text-light { color: var(--color-light); }
+.border-accent { border-color: var(--color-accent); }
+
+/* Fondos */
+body {
+    background-color: var(--color-dark);
+}
+
+.section-card {
+    background-color: var(--color-darker);
+    border: 3px solid var(--color-accent);
+}
+
+.navbar {
+    background-color: rgba(33, 57, 56, 0.95); /* Darker con opacidad */
+    border-bottom: 2px solid var(--color-accent);
+}
+
+.nav-link {
+    color: white;
+    padding: 0.5rem;
+    transition: color 0.3s;
+}
+.nav-link:hover {
+    color: var(--color-yellow);
+}
+
+/* Efectos */
+.stars {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: -2;
+    background: transparent;
+}
+/* Generación simple de estrellas con box-shadow */
+.stars:after {
+    content: " ";
+    position: absolute;
+    top: 200px; left: 200px;
+    width: 2px; height: 2px;
+    background: white;
+    box-shadow: 
+        100px 300px white, 
+        200px 100px white, 
+        300px 400px white, 
+        400px 200px white,
+        500px 50px white,
+        600px 300px white,
+        50px 500px white,
+        700px 100px white;
+    border-radius: 50%;
+    opacity: 0.6;
+}
+
+.snow {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: -1;
+    background-image: 
+        radial-gradient(white 2px, transparent 0),
+        radial-gradient(rgba(255,255,255,.5) 2px, transparent 0);
+    background-size: 400px 400px, 300px 300px;
+    animation: snow 10s linear infinite;
+}
+
+@keyframes snow {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 0 400px, 0 300px; }
+}
+
+/* --- ESTILOS NUEVOS PARA EL CONTADOR (Cajas individuales) --- */
+
+/* Contenedor principal del reloj: SIN FONDO ahora */
+.reloj-cuenta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem; /* Espacio entre cajas y separadores */
+    flex-wrap: wrap; 
+    margin-bottom: 1.5rem;
+    padding: 0; /* Sin padding extra */
+    background-color: transparent; /* Fondo transparente */
+    box-shadow: none; /* Sin sombra general */
+}
+
+/* La caja individual para cada unidad de tiempo */
+.time-box {
+    background-color: var(--color-light); /* Fondo blanco/claro individual */
+    border-radius: 0.75rem; /* Bordes redondeados */
+    padding: 1rem;
+    min-width: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    
+    /* Borde Rojo solicitado */
+    border: 3px solid var(--color-accent); 
+    
+    transition: transform 0.2s ease;
+}
+
+.time-box:hover {
+    transform: translateY(-2px);
+    /* Opcional: cambiar a amarillo al hover */
+    border-color: var(--color-yellow); 
+}
+
+/* El número grande dentro de la caja */
+.time-unit-value {
+    font-size: 3rem; 
+    line-height: 1;
+    font-weight: 700;
+    color: var(--color-darker);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* La etiqueta pequeña (DÍAS, HRS, etc.) */
+.time-unit-label {
+    font-size: 0.75rem; 
+    text-transform: uppercase;
+    color: #6B7280; 
+    margin-top: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+/* El separador (los dos puntos) */
+.time-separator {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-light); /* Color claro para resaltar sobre fondo oscuro */
+    margin: 0;
+    padding-bottom: 0; /* Ajuste visual */
+    /* Alineación vertical */
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+/* Ajustes Responsive */
+@media (min-width: 768px) {
+    .time-box {
+        padding: 1.5rem;
+        min-width: 120px;
+    }
+    
+    .time-unit-value {
+        font-size: 4rem;
+    }
+    
+    .time-separator {
+        font-size: 4rem;
+        margin: 0 0.5rem;
+    }
+    
+    .time-unit-label {
+        font-size: 0.9rem;
+    }
+}
